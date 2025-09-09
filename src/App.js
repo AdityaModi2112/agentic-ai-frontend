@@ -1,25 +1,23 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Dashboard from "./pages/Dashboard";
+import GenerateContentPage from "./pages/GenerateContentPage"; // keep if you want all-in-one
+import TaxonomyQuizPage from "./pages/TaxonomyQuizPage";
+import TimeSummarizerPage from "./pages/TimeSummarizerPage";
+import PptInfographicPage from "./pages/PptInfographicPage";
+import InteractiveQuizPage from "./pages/InteractiveQuizPage";
 
-function App() {
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/generate-content" element={<GenerateContentPage />} />
+        <Route path="/taxonomy-quiz" element={<TaxonomyQuizPage />} />
+        <Route path="/time-summarizer" element={<TimeSummarizerPage />} />
+        <Route path="/ppt-infographic" element={<PptInfographicPage />} />
+        <Route path="/interactive-quiz" element={<InteractiveQuizPage />} />
+      </Routes>
+    </Router>
   );
 }
-
-export default App;
